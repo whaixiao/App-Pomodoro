@@ -9,6 +9,8 @@
 
 Temporizador Pomodoro minimalista y preciso, hecho con **HTML, CSS y JavaScript puro**, sin dependencias ni paso de build.
 
+<p align="center"><img src="docs/screenshots/pomodoro.png" alt="Temporizador Pomodoro en marcha con 2 de 4 pomodoros del ciclo completados" width="420"></p>
+
 ## ✨ Características
 
 - **Tiempo exacto**: se calcula a partir de la hora de fin y no sumando segundos con `setInterval`. Así no se retrasa aunque el navegador ralentice las pestañas en segundo plano.
