@@ -14,4 +14,4 @@ jobs:
         with:
           node-version: 24
       - run: node --check js/app.js && node --check js/timer.js
-      - run: node --test tests/
+      - run: node --test tests/*.test.js

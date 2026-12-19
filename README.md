@@ -44,7 +44,7 @@ La lógica (`timer.js`) no toca el DOM. Por eso se puede probar en Node y el mis
 ## 🧪 Tests
 
 ```bash
-node --test tests/
+node --test tests/*.test.js
 ```
 
 GitHub Actions los ejecuta en cada push y pull request.
