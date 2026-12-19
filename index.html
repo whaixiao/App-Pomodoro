@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Temporizador Pomodoro minimalista: ciclos automáticos, estadísticas diarias y notificaciones. Sin dependencias.">
+  <meta name="theme-color" content="#000000">
+  <title>Pomodoro</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text x=%2250%22 y=%2250%22 text-anchor=%22middle%22 dominant-baseline=%22central%22 font-size=%2280%22>🍅</text></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-mode="focus">
+
+  <main class="container">
+    <div class="tabs" role="tablist" aria-label="Modo del temporizador">
+      <button class="tab-btn" role="tab" data-mode="focus" aria-selected="true">Pomodoro</button>
+      <button class="tab-btn" role="tab" data-mode="shortBreak" aria-selected="false">Descanso corto</button>
+      <button class="tab-btn" role="tab" data-mode="longBreak" aria-selected="false">Descanso largo</button>
+    </div>
+
+    <div class="timer">
+      <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="ring-track" cx="50" cy="50" r="45" />
+        <circle class="ring-progress" id="ring-progress" cx="50" cy="50" r="45" />
+      </svg>
+      <div class="timer-display" id="time-display" role="timer" aria-live="off">25:00</div>
+    </div>
+
+    <div class="cycle" id="cycle" aria-label="Progreso del ciclo"></div>
+
+    <label class="task">
+      <span class="visually-hidden">¿En qué estás trabajando?</span>
+      <input id="task-input" type="text" maxlength="80" placeholder="¿En qué estás trabajando?" autocomplete="off">
+    </label>
+
+    <div class="controls">
+      <button class="btn-main" id="start-btn" title="Espacio">Iniciar</button>
+      <button class="btn-secondary" id="reset-btn" title="R">Reiniciar</button>
+      <button class="btn-secondary" id="skip-btn" title="S" aria-label="Saltar a la siguiente sesión">Saltar ⏭</button>
+    </div>
+
+    <p class="status-text" id="status-message" aria-live="polite">Tiempo de enfocarse.</p>
+
+    <div class="footer-bar">
+      <p class="stats" id="stats">Hoy: 0 pomodoros · 0 min de enfoque</p>
+      <button class="icon-btn" id="settings-btn" aria-label="Ajustes" title="Ajustes">⚙️</button>
+    </div>
+  </main>
+
+  <section class="info-section">
+    <details>
+      <summary>¿Qué es el método Pomodoro?</summary>
+      <div class="info-content">
+        <p>El método Pomodoro es una técnica de gestión del tiempo diseñada para maximizar la <strong>eficiencia</strong> y prevenir la fatiga mental durante el trabajo o el estudio.</p>
+        <ol>
+          <li><strong>Enfoque total (25 min):</strong> trabaja en una sola tarea sin interrupciones.</li>
+          <li><strong>Descanso corto (5 min):</strong> levántate, estira las piernas o bebe agua.</li>
+          <li><strong>Ciclos:</strong> repite este proceso 4 veces.</li>
+          <li><strong>Descanso largo (15 min):</strong> tras 4 pomodoros, toma un descanso prolongado para recuperar energía.</li>
+        </ol>
+        <p>La app encadena las sesiones automáticamente y puedes ajustar todos los tiempos en ⚙️.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Atajos de teclado</summary>
+      <div class="info-content">
+        <ul class="shortcuts">
+          <li><kbd>Espacio</kbd> Iniciar / pausar</li>
+          <li><kbd>R</kbd> Reiniciar</li>
+          <li><kbd>S</kbd> Saltar a la siguiente sesión</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <form method="dialog" id="settings-form">
+      <h2 id="settings-title">Ajustes</h2>
+      <fieldset>
+        <legend>Duración (minutos)</legend>
+        <label>Pomodoro <input type="number" name="focus" min="1" max="120" required></label>
+        <label>Descanso corto <input type="number" name="shortBreak" min="1" max="60" required></label>
+        <label>Descanso largo <input type="number" name="longBreak" min="1" max="60" required></label>
+        <label>Descanso largo cada <input type="number" name="longBreakEvery" min="2" max="10" required> pomodoros</label>
+      </fieldset>
+      <label class="check"><input type="checkbox" name="autoStart"> Iniciar automáticamente la siguiente sesión</label>
+      <label class="check"><input type="checkbox" name="sound"> Sonido al terminar</label>
+      <div class="dialog-actions">
+        <button type="button" class="btn-secondary" id="reset-stats-btn">Borrar estadísticas de hoy</button>
+        <button type="submit" class="btn-main" value="save">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/timer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
