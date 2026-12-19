@@ -154,7 +154,7 @@ body {
 }
 
 .task input::placeholder {
-  color: #666;
+  color: var(--muted);
 }
 
 /* Botones */
